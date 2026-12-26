@@ -58,9 +58,33 @@
 </main>
 <footer><div class="wrap"><div class="foot"><div class="foot-brand"><img src="assets/aao1%20logo.png" alt="AAO1 Church logo"><p>Begin with the Church in Mind.<br>A community shaped by the Word and sent to share the hope of Jesus.</p></div><div class="foot-links"><a href="#about">About</a><a href="#beliefs">Our heartbeat</a><a href="#ministries">Ministries</a><a href="#visit">Visit</a><a href="#connect">Contact</a></div></div><div class="copyright"><span>© <span id="year"></span> AAO1 Church. All rights reserved.</span><span>Built to make much of <span class="accent">Jesus</span>.</span></div></div></footer>
 <script>
-const faithToggle=document.getElementById('faithToggle');\nconst faithPanel=document.getElementById('faithPanel');\nfaithToggle.addEventListener('click',()=>{const expanded=faithToggle.getAttribute('aria-expanded')==='true';faithToggle.setAttribute('aria-expanded',String(!expanded));faithPanel.hidden=expanded;faithToggle.innerHTML=expanded?'VIEW OUR STATEMENT OF FAITH <span aria-hidden="true">＋</span>':'HIDE STATEMENT OF FAITH <span aria-hidden="true">−</span>';});\nconst menu=document.getElementById('menu'),links=document.getElementById('navlinks');
-menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰'});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
-document.getElementById('year').textContent=new Date().getFullYear();
+const faithToggle = document.getElementById('faithToggle');
+const faithPanel = document.getElementById('faithPanel');
+if (faithToggle && faithPanel) {
+  faithToggle.addEventListener('click', () => {
+    const expanded = faithToggle.getAttribute('aria-expanded') === 'true';
+    faithToggle.setAttribute('aria-expanded', String(!expanded));
+    faithPanel.hidden = expanded;
+    faithToggle.innerHTML = expanded
+      ? 'VIEW OUR STATEMENT OF FAITH <span aria-hidden="true">＋</span>'
+      : 'HIDE STATEMENT OF FAITH <span aria-hidden="true">−</span>';
+  });
+}
+const menu = document.getElementById('menu');
+const links = document.getElementById('navlinks');
+if (menu && links) {
+  menu.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? '✕' : '☰';
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.textContent = '☰';
+  }));
+}
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
 </script>
 </body></html>
